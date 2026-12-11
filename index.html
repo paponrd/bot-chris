@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#101211">
+<title>Panel del bot de Chris</title>
+<meta name="description" content="Ajustes del bot de Discord del servidor de ChrisAbso: avisos de directo, roles, moderación y sugerencias.">
+<link rel="icon" href="img/chris.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="css/panel.css">
+<script type="module" src="js/panel.js"></script>
+</head>
+<body>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+
+<header class="cabecera">
+  <div class="marca">
+    <img src="img/chris.webp" alt="" width="36" height="36">
+    <span>Bot de Chris</span>
+  </div>
+  <p class="directo-mini" id="directo-mini" hidden></p>
+  <div class="sesion" id="sesion"></div>
+</header>
+
+<main id="contenido">
+  <section class="pantalla" id="p-cargando" aria-live="polite">
+    <p class="nota">Cargando el panel…</p>
+  </section>
+
+  <section class="pantalla centro" id="p-entrar" hidden>
+    <h1>Panel del bot de Chris</h1>
+    <p class="intro">Aquí se configuran los avisos de directo, los roles con botones, la moderación y las sugerencias del servidor. Solo pueden entrar los admins del bot.</p>
+    <button class="boton principal" id="b-entrar" type="button">Entrar con Discord</button>
+  </section>
+
+  <section class="pantalla centro" id="p-noadmin" hidden>
+    <h1>Tu cuenta no es admin del bot</h1>
+    <p class="intro">Pásale este número a Chris o a Elijah para que te añadan desde <em>Redes y admins</em>:</p>
+    <p class="id-copia"><code id="mi-id"></code> <button class="boton" id="b-copiar-id" type="button">Copiar</button></p>
+    <button class="boton enlace" id="b-salir-noadmin" type="button">Entrar con otra cuenta</button>
+  </section>
+
+  <section class="pantalla centro" id="p-error" hidden>
+    <h1>No se pudo cargar el panel</h1>
+    <p class="intro" id="texto-error"></p>
+    <button class="boton principal" type="button" onclick="location.reload()">Volver a intentar</button>
+  </section>
+
+  <div class="panel" id="p-panel" hidden>
+    <nav class="secciones" aria-label="Secciones del panel">
+      <a href="#directo" data-seccion="directo">Directo</a>
+      <a href="#roles" data-seccion="roles">Roles</a>
+      <a href="#moderacion" data-seccion="moderacion">Moderación</a>
+      <a href="#propuestas" data-seccion="propuestas">Sugerencias y clips</a>
+      <a href="#redes" data-seccion="redes">Redes y admins</a>
+    </nav>
+
+    <div class="hoja">
+      <div id="arranque"></div>
+
+      <section class="seccion" id="s-directo" data-seccion="directo">
+        <h1>Avisos de directo</h1>
+        <p class="intro">Cuando Chris abre directo en Kick o TikTok, el bot lo anuncia en un canal. Lo revisa cada minuto.</p>
+
+        <div class="fila dos">
+          <label class="campo">
+            <span class="etiqueta">Canal de los avisos</span>
+            <select data-ajuste="canal_directo" data-lista="canales"></select>
+          </label>
+          <label class="campo">
+            <span class="etiqueta">Rol al que avisa</span>
+            <select data-ajuste="rol_directo" data-lista="roles-mencion"></select>
+            <span class="ayuda">Mejor un rol tipo «Avisos» que la gente se pone desde un panel de roles, en vez de @everyone.</span>
+          </label>
+        </div>
+
+        <div class="plataformas">
+          <article class="plataforma" data-plataforma="kick">
+            <header>
+              <h2>Kick</h2>
+              <label class="interruptor"><input type="checkbox" data-ajuste="kick_activo"><span>Avisar</span></label>
+            </header>
+            <p class="estado-plataforma" data-estado="kick"></p>
+            <label class="campo">
+              <span class="etiqueta">Canal de Kick</span>
+              <span class="con-prefijo"><span>kick.com/</span><input type="text" data-ajuste="kick_usuario" autocomplete="off" spellcheck="false"></span>
+            </label>
+            <label class="campo">
+              <span class="etiqueta">Mensaje del aviso</span>
+              <textarea data-ajuste="kick_mensaje" rows="3" maxlength="900"></textarea>
+            </label>
+            <button class="boton" type="button" data-probar="kick">Probar aviso</button>
+          </article>
+
+          <article class="plataforma" data-plataforma="tiktok">
+            <header>
+              <h2>TikTok Live</h2>
+              <label class="interruptor"><input type="checkbox" data-ajuste="tiktok_activo"><span>Avisar</span></label>
+            </header>
+            <p class="estado-plataforma" data-estado="tiktok"></p>
+            <label class="campo">
+              <span class="etiqueta">Usuario de TikTok</span>
+              <span class="con-prefijo"><span>tiktok.com/@</span><input type="text" data-ajuste="tiktok_usuario" autocomplete="off" spellcheck="false"></span>
+            </label>
+            <label class="campo">
+              <span class="etiqueta">Mensaje del aviso</span>
+              <textarea data-ajuste="tiktok_mensaje" rows="3" maxlength="900"></textarea>
+            </label>
+            <button class="boton" type="button" data-probar="tiktok">Probar aviso</button>
+          </article>
+        </div>
+
+        <p class="ayuda variables">En el mensaje puedes usar <code>{rol}</code> (menciona al rol), <code>{titulo}</code> (título del directo) y <code>{enlace}</code>. «Probar aviso» lo manda al canal sin mencionar a nadie.</p>
+
+        <figure class="vista" aria-label="Vista previa del aviso">
+          <figcaption>Así se verá en Discord</figcaption>
+          <div class="vista-tabs" role="tablist">
+            <button type="button" role="tab" data-vista="kick" aria-selected="true">Kick</button>
+            <button type="button" role="tab" data-vista="tiktok" aria-selected="false">TikTok</button>
+          </div>
+          <div class="mensaje-discord" id="vista-previa"></div>
+        </figure>
+      </section>
+
+      <section class="seccion" id="s-roles" data-seccion="roles" hidden>
+        <h1>Roles con botones</h1>
+        <p class="intro">Un mensaje con botones en un canal: al pulsar uno, la persona se pone o se quita ese rol.</p>
+        <div id="lista-paneles"></div>
+        <button class="boton principal" type="button" id="b-nuevo-panel">Crear panel de roles</button>
+        <form class="editor" id="editor-panel" hidden></form>
+      </section>
+
+      <section class="seccion" id="s-moderacion" data-seccion="moderacion" hidden>
+        <h1>Moderación</h1>
+        <p class="intro">Los mods usan los comandos en Discord. Todo queda guardado aquí y en el canal de registro.</p>
+        <div class="fila dos">
+          <label class="campo">
+            <span class="etiqueta">Canal de registro</span>
+            <select data-ajuste="canal_logs" data-lista="canales"></select>
+            <span class="ayuda">Mejor un canal que solo vean los mods.</span>
+          </label>
+          <div class="campo">
+            <span class="etiqueta">Mensaje privado</span>
+            <label class="interruptor"><input type="checkbox" data-ajuste="avisar_por_md"><span>Avisar por MD a quien sancionan, con el motivo</span></label>
+          </div>
+        </div>
+
+        <h2>Últimas sanciones</h2>
+        <div id="lista-sanciones"></div>
+
+        <details class="mas">
+          <summary>Comandos de moderación</summary>
+          <dl class="comandos">
+            <dt><code>/advertir</code></dt><dd>Advertencia con motivo. Se cuentan en el historial.</dd>
+            <dt><code>/silenciar</code></dt><dd>De 5 minutos a 1 semana. <code>/quitarsilencio</code> lo deshace.</dd>
+            <dt><code>/expulsar</code></dt><dd>Lo saca del servidor; puede volver con invitación.</dd>
+            <dt><code>/banear</code></dt><dd>Lo saca y no puede volver. <code>/desbanear</code> con su ID.</dd>
+            <dt><code>/historial</code></dt><dd>Todo lo que tiene esa persona.</dd>
+            <dt><code>/borrar</code></dt><dd>Borra de 1 a 100 mensajes del canal.</dd>
+          </dl>
+          <p class="ayuda">Cada comando solo le aparece a quien tiene ese permiso en Discord (por ejemplo, «Aislar temporalmente a miembros» para silenciar). Se cambia en Ajustes del servidor → Integraciones → Bot de Chris.</p>
+        </details>
+      </section>
+
+      <section class="seccion" id="s-propuestas" data-seccion="propuestas" hidden>
+        <h1>Sugerencias y clips</h1>
+        <p class="intro">La gente manda ideas con <code>/sugerir</code> y clips con <code>/clip</code>. Se votan con botones en su canal.</p>
+        <div class="fila dos">
+          <label class="campo">
+            <span class="etiqueta">Canal de sugerencias</span>
+            <select data-ajuste="canal_sugerencias" data-lista="canales"></select>
+          </label>
+          <label class="campo">
+            <span class="etiqueta">Canal de clips</span>
+            <select data-ajuste="canal_clips" data-lista="canales"></select>
+          </label>
+        </div>
+        <div class="filtros" role="group" aria-label="Qué mostrar">
+          <button type="button" data-filtro="todas" aria-pressed="true">Todo</button>
+          <button type="button" data-filtro="sugerencia" aria-pressed="false">Sugerencias</button>
+          <button type="button" data-filtro="clip" aria-pressed="false">Clips</button>
+          <button type="button" data-filtro="abierta" aria-pressed="false">Sin decidir</button>
+        </div>
+        <div id="lista-propuestas"></div>
+      </section>
+
+      <section class="seccion" id="s-redes" data-seccion="redes" hidden>
+        <h1>Redes y admins</h1>
+        <h2>Redes de Chris</h2>
+        <p class="intro">Salen como botones con el comando <code>/redes</code>. Hasta 5.</p>
+        <div id="lista-redes"></div>
+        <button class="boton" type="button" id="b-nueva-red">Añadir red</button>
+
+        <h2>Color de las tarjetas</h2>
+        <label class="campo color">
+          <input type="color" data-ajuste="color">
+          <span class="ayuda">El borde de las sugerencias, los paneles de roles y las respuestas del bot.</span>
+        </label>
+
+        <h2>Admins del panel</h2>
+        <p class="intro">Pueden cambiar todo lo de esta página. El ID sale en Discord con clic derecho → Copiar ID (hay que activar el Modo desarrollador en Ajustes → Avanzado).</p>
+        <div id="lista-admins"></div>
+        <form class="fila agregar" id="form-admin">
+          <label class="campo">
+            <span class="etiqueta">ID de Discord</span>
+            <input type="text" name="discord_id" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="Ej.: 123456789012345678">
+          </label>
+          <button class="boton" type="submit">Añadir admin</button>
+        </form>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div class="guardar" id="barra-guardar" role="region" aria-label="Cambios sin guardar" hidden>
+  <p>Tienes cambios sin guardar</p>
+  <button class="boton enlace" type="button" id="b-deshacer">Deshacer</button>
+  <button class="boton principal" type="button" id="b-guardar">Guardar cambios</button>
+</div>
+
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+</body>
+</html>
