@@ -80,6 +80,7 @@ function rellenarListas() {
       ...roles.map(r => h('option', { value: r.id }, `@${r.nombre}`)),
     ],
     'roles-equipo': () => [h('option', { value: '' }, '— Solo los admins —'), ...roles.map(r => h('option', { value: r.id }, `@${r.nombre}`))],
+    'roles-panel': () => [h('option', { value: '' }, '— Solo «Administrar servidor» —'), ...roles.map(r => h('option', { value: r.id }, `@${r.nombre}`))],
   }
   for (const select of $$('select[data-lista]')) {
     select.replaceChildren(...listas[select.dataset.lista]())
@@ -411,6 +412,25 @@ function pintarTickets() {
   ))))
 }
 
+function pintarActividades() {
+  const c = datos.conteo
+  $('#estado-conteo').textContent = c?.canal_id
+    ? `En #${nombreCanal(c.canal_id) ?? 'un canal borrado'} van por el ${c.numero}. Récord: ${c.record}.`
+    : 'Todavía no hay canal de counting.'
+  const select = $('#form-conteo select')
+  if (c?.canal_id) select.value = c.canal_id
+  const lista = $('#lista-niveles')
+  if (!datos.niveles.length) {
+    lista.replaceChildren(h('p', { class: 'vacio' }, 'Nadie tiene XP todavía. En cuanto la gente hable en el server, aparecerá aquí.'))
+    return
+  }
+  lista.replaceChildren(h('ol', { class: 'registro' }, datos.niveles.map((f, k) => h('li', {},
+    h('span', { class: 'accion' }, `#${k + 1}`),
+    h('span', { class: 'quien' }, h('strong', {}, f.nombre ?? f.usuario_id), h('code', {}, f.usuario_id)),
+    h('span', { class: 'motivo' }, `${f.xp} XP · ${f.mensajes} mensajes con XP`),
+  ))))
+}
+
 function pintarAdmins() {
   $('#lista-admins').replaceChildren(h('ul', { class: 'admins' }, datos.admins.map(a => h('li', {},
     h('strong', {}, a.nombre ?? 'Sin nombre'), h('code', {}, a.discord_id),
@@ -452,6 +472,7 @@ async function cargar() {
   pintarSanciones()
   pintarPropuestas()
   pintarTickets()
+  pintarActividades()
   pintarAdmins()
 }
 
@@ -484,6 +505,18 @@ function enlazar() {
       await pedir('publicar_tickets', { canal_id: canal })
       avisar(`Botón publicado en #${nombreCanal(canal) ?? 'el canal'}.`)
     }, 'Publicando…')
+  })
+  $('#form-conteo').addEventListener('submit', e => {
+    e.preventDefault()
+    const canal = e.target.canal_id.value
+    if (!canal) return avisar('Elige el canal del counting.', 'error')
+    if (!confirm(`¿Usar #${nombreCanal(canal)} para el counting? El número vuelve a 1.`)) return
+    conBoton(e.submitter, async () => {
+      await pedir('conteo_canal', { canal_id: canal })
+      datos.conteo = { ...(datos.conteo ?? { record: 0 }), canal_id: canal, numero: 0 }
+      pintarActividades()
+      avisar(`Counting activado en #${nombreCanal(canal)}. El bot ya puso las reglas.`)
+    }, 'Guardando…')
   })
   $('#form-admin').addEventListener('submit', e => {
     e.preventDefault()

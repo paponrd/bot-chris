@@ -51,6 +51,7 @@
       <a href="#moderacion" data-seccion="moderacion">Moderación</a>
       <a href="#tickets" data-seccion="tickets">Tickets</a>
       <a href="#propuestas" data-seccion="propuestas">Sugerencias y clips</a>
+      <a href="#actividades" data-seccion="actividades">Counting y niveles</a>
       <a href="#redes" data-seccion="redes">Redes y admins</a>
     </nav>
 
@@ -209,6 +210,34 @@
         <div id="lista-propuestas"></div>
       </section>
 
+      <section class="seccion" id="s-actividades" data-seccion="actividades" hidden>
+        <h1>Counting y niveles</h1>
+        <p class="intro">El bot lee el chat (tarda unos segundos en reaccionar) para el counting y para dar XP a quien habla.</p>
+        <h2>Counting</h2>
+        <p class="nota" id="estado-conteo"></p>
+        <form class="fila agregar" id="form-conteo">
+          <label class="campo">
+            <span class="etiqueta">Canal del counting</span>
+            <select name="canal_id" data-lista="canales-libre"></select>
+          </label>
+          <button class="boton" type="submit">Usar este canal (empieza en 1)</button>
+        </form>
+        <h2>Niveles</h2>
+        <div class="fila dos">
+          <div class="campo">
+            <span class="etiqueta">Niveles por hablar</span>
+            <label class="interruptor"><input type="checkbox" data-ajuste="niveles_activo"><span>Dar XP (como mucho una vez por minuto a cada uno)</span></label>
+          </div>
+          <label class="campo">
+            <span class="etiqueta">Dónde se anuncian las subidas</span>
+            <select data-ajuste="canal_niveles" data-lista="canales"></select>
+            <span class="ayuda">Si no eliges, en el mismo canal donde habló.</span>
+          </label>
+        </div>
+        <h3>Top 10</h3>
+        <div id="lista-niveles"></div>
+      </section>
+
       <section class="seccion" id="s-redes" data-seccion="redes" hidden>
         <h1>Redes y admins</h1>
         <h2>Redes de Chris</h2>
@@ -220,6 +249,13 @@
         <label class="campo color">
           <input type="color" data-ajuste="color">
           <span class="ayuda">El borde de las sugerencias, los paneles de roles y las respuestas del bot.</span>
+        </label>
+
+        <h2>Quién entra al panel</h2>
+        <label class="campo">
+          <span class="etiqueta">Rol con acceso al panel</span>
+          <select data-ajuste="rol_panel" data-lista="roles-panel"></select>
+          <span class="ayuda">Quien tenga este rol puede escribir <code>/panel</code> y entrar, aunque no tenga «Administrar servidor». Por ejemplo, Mods.</span>
         </label>
 
         <h2>Admins del panel</h2>

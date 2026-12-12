@@ -20,6 +20,9 @@ const datos = {
     color: '5b21b6',
     ticket_categoria: '400',
     rol_soporte: '301',
+    niveles_activo: true,
+    canal_niveles: null,
+    rol_panel: '301',
     redes: [
       { nombre: 'Kick', url: 'https://kick.com/chrisabso' },
       { nombre: 'TikTok', url: 'https://www.tiktok.com/@chris_abso' },
@@ -56,7 +59,7 @@ const datos = {
     icono: null,
     canales: [
       { id: '200', nombre: 'general' }, { id: '201', nombre: 'avisos-directo' }, { id: '202', nombre: 'roles' },
-      { id: '203', nombre: 'sugerencias' }, { id: '204', nombre: 'clips' }, { id: '205', nombre: 'registro-mods' },
+      { id: '203', nombre: 'sugerencias' }, { id: '204', nombre: 'clips' }, { id: '205', nombre: 'registro-mods' }, { id: '206', nombre: 'counting' },
     ],
     categorias: [{ id: '400', nombre: 'SOPORTE' }, { id: '401', nombre: 'TEXTO' }],
     roles: [
@@ -73,6 +76,12 @@ const datos = {
   tickets: [
     { id: 3, usuario_id: '5004', usuario_nombre: 'mika_09', motivo: 'No me sale el rol de Roblox al pulsar el botón', abierto: true, creado: hace(20) },
     { id: 2, usuario_id: '5005', usuario_nombre: 'nachito', motivo: 'Alguien me está mandando enlaces raros por MD', abierto: false, cerrado_por: 'mod_uno', creado: hace(900), cerrado: hace(840) },
+  ],
+  conteo: { canal_id: '206', numero: 137, record: 412 },
+  niveles: [
+    { usuario_id: '5004', nombre: 'mika_09', xp: 4210, mensajes: 205 },
+    { usuario_id: '5005', nombre: 'nachito', xp: 2980, mensajes: 151 },
+    { usuario_id: '5001', nombre: 'lalo_rd809', xp: 1320, mensajes: 66 },
   ],
   invitacion: '#',
 }
