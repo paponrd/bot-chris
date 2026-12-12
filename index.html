@@ -51,9 +51,10 @@
       <a href="#moderacion" data-seccion="moderacion">Moderación</a>
       <a href="#tickets" data-seccion="tickets">Tickets</a>
       <a href="#propuestas" data-seccion="propuestas">Sugerencias y clips</a>
+      <a href="#sorteos" data-seccion="sorteos">Sorteos</a>
       <a href="#actividades" data-seccion="actividades">Counting y niveles</a>
       <a href="#bienvenidas" data-seccion="bienvenidas">Bienvenidas y registro</a>
-      <a href="#redes" data-seccion="redes">Redes y admins</a>
+      <a href="#redes" data-seccion="redes">Equipo y redes</a>
     </nav>
 
     <div class="hoja">
@@ -211,6 +212,41 @@
         <div id="lista-propuestas"></div>
       </section>
 
+      <section class="seccion" id="s-sorteos" data-seccion="sorteos" hidden>
+        <h1>Sorteos</h1>
+        <p class="intro">El bot publica el sorteo con un botón para participar y, cuando acaba el tiempo, elige y anuncia a los ganadores solo.</p>
+        <form id="form-sorteo">
+          <label class="campo">
+            <span class="etiqueta">Qué se sortea</span>
+            <input type="text" name="premio" maxlength="200" placeholder="Ej.: Nitro de 1 mes" autocomplete="off">
+          </label>
+          <div class="fila dos">
+            <label class="campo">
+              <span class="etiqueta">Canal</span>
+              <select name="canal_id" data-lista="canales-libre"></select>
+            </label>
+            <label class="campo">
+              <span class="etiqueta">Cuánto dura</span>
+              <select name="minutos">
+                <option value="30">30 minutos</option><option value="60" selected>1 hora</option><option value="360">6 horas</option>
+                <option value="1440">1 día</option><option value="4320">3 días</option><option value="10080">1 semana</option>
+              </select>
+            </label>
+          </div>
+          <div class="fila dos">
+            <label class="campo">
+              <span class="etiqueta">Ganadores</span>
+              <select name="ganadores">
+                <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="5">5</option><option value="10">10</option>
+              </select>
+            </label>
+            <div class="campo fin"><button class="boton principal" type="submit">Publicar sorteo</button></div>
+          </div>
+        </form>
+        <h2>Últimos sorteos</h2>
+        <div id="lista-sorteos"></div>
+      </section>
+
       <section class="seccion" id="s-actividades" data-seccion="actividades" hidden>
         <h1>Counting y niveles</h1>
         <p class="intro">El bot lee el chat (tarda unos segundos en reaccionar) para el counting y para dar XP a quien habla.</p>
@@ -223,6 +259,7 @@
           </label>
           <button class="boton" type="submit">Usar este canal (empieza en 1)</button>
         </form>
+        <button class="boton enlace" type="button" id="b-apagar-conteo">Apagar el counting</button>
         <h2>Niveles</h2>
         <div class="fila dos">
           <div class="campo">
@@ -292,7 +329,7 @@
       </section>
 
       <section class="seccion" id="s-redes" data-seccion="redes" hidden>
-        <h1>Redes y admins</h1>
+        <h1>Equipo y redes</h1>
         <h2>Redes de Chris</h2>
         <p class="intro">Salen como botones con el comando <code>/redes</code>. Hasta 5.</p>
         <div id="lista-redes"></div>
@@ -303,6 +340,10 @@
           <input type="color" data-ajuste="color">
           <span class="ayuda">El borde de las sugerencias, los paneles de roles y las respuestas del bot.</span>
         </label>
+
+        <h2>Roles del equipo</h2>
+        <p class="intro">Marca los roles de confianza (Co Owner, el de Chris, mods…). Quien tenga uno puede usar <strong>todos</strong> los comandos de mods y de admins y entrar al panel, aunque su rol no tenga esos permisos en Discord.</p>
+        <div class="casillas" id="lista-equipo"></div>
 
         <h2>Quién entra al panel</h2>
         <label class="campo">

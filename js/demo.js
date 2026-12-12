@@ -31,6 +31,7 @@ const datos = {
     canal_destacados: null,
     estrellas_minimas: 3,
     canal_cumples: null,
+    roles_equipo: ['301'],
     redes: [
       { nombre: 'Kick', url: 'https://kick.com/chrisabso' },
       { nombre: 'TikTok', url: 'https://www.tiktok.com/@chris_abso' },
@@ -81,6 +82,10 @@ const datos = {
       { id: '100', nombre: '@everyone', color: null, asignable: false },
     ],
   },
+  sorteos: [
+    { id: 2, premio: 'Nitro de 1 mes', canal_id: '201', ganadores: 1, terminado: false, termina: new Date(Date.now() + 5 * 3600000).toISOString() },
+    { id: 1, premio: 'Skin de Fortnite', canal_id: '201', ganadores: 2, terminado: true, termina: hace(3000) },
+  ],
   tickets: [
     { id: 3, usuario_id: '5004', usuario_nombre: 'mika_09', motivo: 'No me sale el rol de Roblox al pulsar el botón', abierto: true, creado: hace(20) },
     { id: 2, usuario_id: '5005', usuario_nombre: 'nachito', motivo: 'Alguien me está mandando enlaces raros por MD', abierto: false, cerrado_por: 'mod_uno', creado: hace(900), cerrado: hace(840) },
@@ -108,6 +113,7 @@ export async function pedir(accion, d) {
   if (accion === 'borrar_panel') datos.paneles = datos.paneles.filter(p => p.id !== d.id)
   if (accion === 'probar_aviso') return { deteccion: 'Modo demo: no se mandó nada a Discord.' }
   if (accion === 'publicar_tickets') return { ok: true }
+  if (accion === 'crear_sorteo') return { id: Date.now(), premio: d.premio, canal_id: d.canal_id, ganadores: d.ganadores, terminado: false, termina: new Date(Date.now() + d.minutos * 60000).toISOString() }
   if (accion === 'estado_propuesta') datos.propuestas.find(p => p.id === d.id).estado = d.estado
   if (accion === 'admin_agregar') datos.admins.push({ discord_id: d.discord_id, nombre: 'Nuevo admin' })
   if (accion === 'admin_quitar') datos.admins = datos.admins.filter(a => a.discord_id !== d.discord_id)

@@ -101,6 +101,7 @@ function pintarAjustes() {
     else el.value = borrador[clave] ?? ''
   }
   rellenarListas()
+  pintarEquipo()
   pintarRedes()
   pintarVista()
   revisarCambios()
@@ -436,6 +437,50 @@ function pintarActividades() {
   ))))
 }
 
+function pintarEquipo() {
+  const roles = (datos.servidor.roles ?? []).filter(r => r.id !== datos.servidor.id)
+  const elegidos = borrador.roles_equipo ?? []
+  if (!roles.length) {
+    $('#lista-equipo').replaceChildren(h('p', { class: 'vacio' }, 'Aparecerán los roles cuando el bot esté en el server.'))
+    return
+  }
+  $('#lista-equipo').replaceChildren(...roles.map(r => h('label', { class: 'interruptor' },
+    h('input', {
+      type: 'checkbox', checked: elegidos.includes(r.id), onchange: e => {
+        const lista = (borrador.roles_equipo ?? []).filter(id => id !== r.id)
+        borrador.roles_equipo = e.target.checked ? [...lista, r.id] : lista
+        revisarCambios()
+      },
+    }),
+    h('span', { style: r.color ? `color:${r.color}` : '' }, `@${r.nombre}`),
+  )))
+}
+
+function pintarSorteos() {
+  const lista = $('#lista-sorteos')
+  if (!datos.sorteos.length) {
+    lista.replaceChildren(h('p', { class: 'vacio' }, 'Todavía no hay sorteos.'))
+    return
+  }
+  lista.replaceChildren(h('ol', { class: 'registro' }, datos.sorteos.map(s => {
+    const abierto = !s.terminado
+    return h('li', { 'data-accion': abierto ? 'abierto' : 'cerrado' },
+      h('span', { class: 'accion' }, abierto ? `Acaba ${new Date(s.termina).toLocaleString('es-DO', { dateStyle: 'short', timeStyle: 'short' })}` : 'Terminado'),
+      h('span', { class: 'quien' }, h('strong', {}, s.premio), h('code', {}, `#${nombreCanal(s.canal_id) ?? 'canal borrado'}`)),
+      h('span', { class: 'motivo' }, `${s.ganadores} ganador${s.ganadores === 1 ? '' : 'es'}`),
+      abierto && h('button', {
+        class: 'boton enlace', type: 'button', onclick: e => {
+          if (!confirm(`¿Terminar ya el sorteo de «${s.premio}»? El bot elige ganador en menos de un minuto.`)) return
+          conBoton(e.target, async () => {
+            await pedir('terminar_sorteo', { id: s.id })
+            avisar('Hecho. En menos de un minuto el bot anuncia al ganador.')
+          })
+        },
+      }, 'Terminar ya'),
+    )
+  })))
+}
+
 function pintarAdmins() {
   $('#lista-admins').replaceChildren(h('ul', { class: 'admins' }, datos.admins.map(a => h('li', {},
     h('strong', {}, a.nombre ?? 'Sin nombre'), h('code', {}, a.discord_id),
@@ -478,6 +523,7 @@ async function cargar() {
   pintarPropuestas()
   pintarTickets()
   pintarActividades()
+  pintarSorteos()
   pintarAdmins()
 }
 
@@ -522,6 +568,30 @@ function enlazar() {
       pintarActividades()
       avisar(`Counting activado en #${nombreCanal(canal)}. El bot ya puso las reglas.`)
     }, 'Guardando…')
+  })
+  $('#b-apagar-conteo').addEventListener('click', e => {
+    if (!datos.conteo?.canal_id) return avisar('El counting ya está apagado.')
+    if (!confirm('¿Apagar el counting? El bot dejará de contar en ese canal.')) return
+    conBoton(e.target, async () => {
+      await pedir('conteo_canal', { canal_id: null })
+      datos.conteo = { ...datos.conteo, canal_id: null, numero: 0 }
+      pintarActividades()
+      avisar('Counting apagado.')
+    })
+  })
+  $('#form-sorteo').addEventListener('submit', e => {
+    e.preventDefault()
+    const f = e.target
+    const premio = f.premio.value.trim()
+    if (!premio) return avisar('Escribe qué se sortea.', 'error')
+    if (!f.canal_id.value) return avisar('Elige el canal del sorteo.', 'error')
+    conBoton(e.submitter, async () => {
+      const s = await pedir('crear_sorteo', { premio, canal_id: f.canal_id.value, minutos: Number(f.minutos.value), ganadores: Number(f.ganadores.value) })
+      datos.sorteos = [s, ...datos.sorteos]
+      pintarSorteos()
+      f.premio.value = ''
+      avisar(`Sorteo publicado en #${nombreCanal(s.canal_id)}.`)
+    }, 'Publicando…')
   })
   $('#form-admin').addEventListener('submit', e => {
     e.preventDefault()
