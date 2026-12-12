@@ -52,6 +52,7 @@
       <a href="#tickets" data-seccion="tickets">Tickets</a>
       <a href="#propuestas" data-seccion="propuestas">Sugerencias y clips</a>
       <a href="#actividades" data-seccion="actividades">Counting y niveles</a>
+      <a href="#bienvenidas" data-seccion="bienvenidas">Bienvenidas y registro</a>
       <a href="#redes" data-seccion="redes">Redes y admins</a>
     </nav>
 
@@ -236,6 +237,58 @@
         </div>
         <h3>Top 10</h3>
         <div id="lista-niveles"></div>
+      </section>
+
+      <section class="seccion" id="s-bienvenidas" data-seccion="bienvenidas" hidden>
+        <h1>Bienvenidas y registro</h1>
+        <p class="intro">Lo que pasa cuando alguien entra o se va, y el canal donde queda apuntado todo lo que ocurre en el server.</p>
+        <h2>Bienvenidas</h2>
+        <div class="fila dos">
+          <label class="campo">
+            <span class="etiqueta">Canal de bienvenidas</span>
+            <select data-ajuste="canal_bienvenida" data-lista="canales"></select>
+          </label>
+          <label class="campo">
+            <span class="etiqueta">Rol que se da al entrar</span>
+            <select data-ajuste="rol_entrada" data-lista="roles-entrada"></select>
+            <span class="ayuda">El rol <strong>El Pana</strong> tiene que estar por encima de este rol.</span>
+          </label>
+        </div>
+        <label class="campo">
+          <span class="etiqueta">Mensaje de bienvenida</span>
+          <textarea data-ajuste="mensaje_bienvenida" rows="3" maxlength="1000"></textarea>
+          <span class="ayuda">Puedes usar {usuario} (lo menciona), {nombre}, {servidor} y {miembros}.</span>
+        </label>
+        <label class="campo">
+          <span class="etiqueta">Mensaje de despedida (vacío = no se despide)</span>
+          <textarea data-ajuste="mensaje_despedida" rows="2" maxlength="500"></textarea>
+        </label>
+        <h2>Registro del server</h2>
+        <label class="campo">
+          <span class="etiqueta">Canal del registro</span>
+          <select data-ajuste="canal_registro" data-lista="canales"></select>
+          <span class="ayuda">Apunta mensajes borrados y editados (con lo que decían), quién entra y sale, baneos y cambios de roles o apodos. Mejor un canal que solo vean los mods. Los mensajes se guardan 7 días para esto y luego se borran solos.</span>
+        </label>
+        <h2>Destacados y cumpleaños</h2>
+        <div class="fila dos">
+          <label class="campo">
+            <span class="etiqueta">Canal de destacados ⭐</span>
+            <select data-ajuste="canal_destacados" data-lista="canales"></select>
+            <span class="ayuda">Los mensajes que junten estrellas se copian aquí.</span>
+          </label>
+          <label class="campo">
+            <span class="etiqueta">Estrellas que hacen falta</span>
+            <select data-ajuste="estrellas_minimas">
+              <option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+              <option value="7">7</option><option value="10">10</option>
+            </select>
+          </label>
+        </div>
+        <label class="campo">
+          <span class="etiqueta">Canal de cumpleaños</span>
+          <select data-ajuste="canal_cumples" data-lista="canales"></select>
+          <span class="ayuda">Felicita a las 9:00 (hora de RD) a quien haya puesto su cumple con <code>/cumple poner</code>.</span>
+        </label>
       </section>
 
       <section class="seccion" id="s-redes" data-seccion="redes" hidden>

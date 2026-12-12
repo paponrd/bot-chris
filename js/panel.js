@@ -80,6 +80,7 @@ function rellenarListas() {
       ...roles.map(r => h('option', { value: r.id }, `@${r.nombre}`)),
     ],
     'roles-equipo': () => [h('option', { value: '' }, '— Solo los admins —'), ...roles.map(r => h('option', { value: r.id }, `@${r.nombre}`))],
+    'roles-entrada': () => [h('option', { value: '' }, '— Ninguno —'), ...roles.map(r => h('option', { value: r.id }, `@${r.nombre}`))],
     'roles-panel': () => [h('option', { value: '' }, '— Solo «Administrar servidor» —'), ...roles.map(r => h('option', { value: r.id }, `@${r.nombre}`))],
   }
   for (const select of $$('select[data-lista]')) {
@@ -91,7 +92,10 @@ function rellenarListas() {
 function pintarAjustes() {
   for (const el of $$('[data-ajuste]')) {
     const clave = el.dataset.ajuste
-    if (el.tagName === 'SELECT') continue
+    if (el.tagName === 'SELECT') {
+      if (!el.dataset.lista) el.value = String(borrador[clave] ?? '')
+      continue
+    }
     if (el.type === 'checkbox') el.checked = !!borrador[clave]
     else if (el.type === 'color') el.value = `#${borrador.color}`
     else el.value = borrador[clave] ?? ''
@@ -106,6 +110,7 @@ function leerCampo(el) {
   const clave = el.dataset.ajuste
   if (el.type === 'checkbox') borrador[clave] = el.checked
   else if (el.type === 'color') borrador.color = el.value.replace('#', '')
+  else if (el.tagName === 'SELECT' && !el.dataset.lista) borrador[clave] = Number(el.value)
   else if (el.tagName === 'SELECT') borrador[clave] = el.value || null
   else borrador[clave] = el.value
   if (clave.endsWith('_mensaje')) vistaActual = clave.split('_')[0]
