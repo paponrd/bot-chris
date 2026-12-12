@@ -17,7 +17,9 @@ const datos = {
     avisar_por_md: true,
     canal_sugerencias: '203',
     canal_clips: '204',
-    color: '9146ff',
+    color: '5b21b6',
+    ticket_categoria: '400',
+    rol_soporte: '301',
     redes: [
       { nombre: 'Kick', url: 'https://kick.com/chrisabso' },
       { nombre: 'TikTok', url: 'https://www.tiktok.com/@chris_abso' },
@@ -56,10 +58,11 @@ const datos = {
       { id: '200', nombre: 'general' }, { id: '201', nombre: 'avisos-directo' }, { id: '202', nombre: 'roles' },
       { id: '203', nombre: 'sugerencias' }, { id: '204', nombre: 'clips' }, { id: '205', nombre: 'registro-mods' },
     ],
+    categorias: [{ id: '400', nombre: 'SOPORTE' }, { id: '401', nombre: 'TEXTO' }],
     roles: [
       { id: '300', nombre: 'Chris', color: '#53fc18', asignable: false },
       { id: '301', nombre: 'Mods', color: '#fe2c55', asignable: false },
-      { id: '302', nombre: 'Bot de Chris', color: null, asignable: false },
+      { id: '302', nombre: 'El Pana', color: null, asignable: false },
       { id: '303', nombre: 'Avisos', color: '#f0b232', asignable: true },
       { id: '304', nombre: 'Roblox', color: '#3ba55d', asignable: true },
       { id: '305', nombre: 'Smash', color: '#5865f2', asignable: true },
@@ -67,6 +70,10 @@ const datos = {
       { id: '100', nombre: '@everyone', color: null, asignable: false },
     ],
   },
+  tickets: [
+    { id: 3, usuario_id: '5004', usuario_nombre: 'mika_09', motivo: 'No me sale el rol de Roblox al pulsar el botón', abierto: true, creado: hace(20) },
+    { id: 2, usuario_id: '5005', usuario_nombre: 'nachito', motivo: 'Alguien me está mandando enlaces raros por MD', abierto: false, cerrado_por: 'mod_uno', creado: hace(900), cerrado: hace(840) },
+  ],
   invitacion: '#',
 }
 
@@ -83,6 +90,7 @@ export async function pedir(accion, d) {
   }
   if (accion === 'borrar_panel') datos.paneles = datos.paneles.filter(p => p.id !== d.id)
   if (accion === 'probar_aviso') return { deteccion: 'Modo demo: no se mandó nada a Discord.' }
+  if (accion === 'publicar_tickets') return { ok: true }
   if (accion === 'estado_propuesta') datos.propuestas.find(p => p.id === d.id).estado = d.estado
   if (accion === 'admin_agregar') datos.admins.push({ discord_id: d.discord_id, nombre: 'Nuevo admin' })
   if (accion === 'admin_quitar') datos.admins = datos.admins.filter(a => a.discord_id !== d.discord_id)

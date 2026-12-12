@@ -228,7 +228,8 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: non
 .registro .accion { font-weight: 600; font-size: var(--t-chico); }
 .registro [data-accion=banear] .accion, .registro [data-accion=expulsar] .accion { color: var(--tiktok); }
 .registro [data-accion=silenciar] .accion { color: var(--ambar); }
-.registro [data-accion=desbanear] .accion { color: var(--kick); }
+.registro [data-accion=desbanear] .accion, .registro [data-accion=abierto] .accion { color: var(--kick); }
+.registro [data-accion=cerrado] .accion { color: var(--niebla); }
 .registro .quien { display: grid; min-width: 0; }
 .registro .quien code { background: none; padding: 0; color: var(--niebla); font-size: 0.75rem; }
 .registro .nota { grid-column: 3; }

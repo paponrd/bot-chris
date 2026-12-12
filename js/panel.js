@@ -1,4 +1,4 @@
-import { enDemo, entrar, pedir, salir, sesion, SinPermiso } from './api.js'
+import { Caducado, enDemo, pedir, salir, sesion } from './api.js'
 
 const $ = sel => document.querySelector(sel)
 const $$ = sel => [...document.querySelectorAll(sel)]
@@ -64,23 +64,26 @@ function mostrar(id) {
 const nombreCanal = id => datos.servidor.canales?.find(c => c.id === id)?.nombre
 const rol = id => datos.servidor.roles?.find(r => r.id === id)
 
-function opcionesCanal(seleccion, vacio = '— Ninguno —') {
+function opcionesCanal(seleccion = '', vacio = '— Ninguno —') {
   return [h('option', { value: '' }, vacio), ...(datos.servidor.canales ?? []).map(c => h('option', { value: c.id, selected: c.id === seleccion }, `# ${c.nombre}`))]
 }
 
 function rellenarListas() {
+  const roles = (datos.servidor.roles ?? []).filter(r => r.id !== datos.servidor.id)
+  const listas = {
+    canales: () => opcionesCanal(),
+    'canales-libre': () => opcionesCanal('', '— Elige un canal —'),
+    categorias: () => [h('option', { value: '' }, '— Sin categoría —'), ...(datos.servidor.categorias ?? []).map(c => h('option', { value: c.id }, c.nombre))],
+    'roles-mencion': () => [
+      h('option', { value: '' }, '— No mencionar a nadie —'),
+      h('option', { value: datos.servidor.id ?? '' }, '@everyone (todo el servidor)'),
+      ...roles.map(r => h('option', { value: r.id }, `@${r.nombre}`)),
+    ],
+    'roles-equipo': () => [h('option', { value: '' }, '— Solo los admins —'), ...roles.map(r => h('option', { value: r.id }, `@${r.nombre}`))],
+  }
   for (const select of $$('select[data-lista]')) {
-    const clave = select.dataset.ajuste
-    if (select.dataset.lista === 'canales') select.replaceChildren(...opcionesCanal(borrador[clave]))
-    else {
-      const roles = (datos.servidor.roles ?? []).filter(r => r.id !== datos.servidor.id)
-      select.replaceChildren(
-        h('option', { value: '' }, '— No mencionar a nadie —'),
-        h('option', { value: datos.servidor.id ?? '' }, '@everyone (todo el servidor)'),
-        ...roles.map(r => h('option', { value: r.id }, `@${r.nombre}`)),
-      )
-    }
-    select.value = borrador[clave] ?? ''
+    select.replaceChildren(...listas[select.dataset.lista]())
+    if (select.dataset.ajuste) select.value = borrador[select.dataset.ajuste] ?? ''
   }
 }
 
@@ -194,9 +197,9 @@ function pintarVista() {
   })
   const nombre = p === 'kick' ? 'Kick' : 'TikTok Live'
   $('#vista-previa').replaceChildren(
-    h('img', { class: 'avatar-dc', src: 'img/chris.webp', alt: '', width: 40, height: 40 }),
+    h('img', { class: 'avatar-dc', src: 'img/el-pana.png', alt: '', width: 40, height: 40 }),
     h('div', { class: 'cuerpo-dc' },
-      h('p', { class: 'autor-dc' }, h('strong', {}, 'Bot de Chris'), h('span', { class: 'etiqueta-app' }, 'APP'), h('span', { class: 'hora-dc' }, 'hoy a las 21:04')),
+      h('p', { class: 'autor-dc' }, h('strong', {}, 'El Pana'), h('span', { class: 'etiqueta-app' }, 'APP'), h('span', { class: 'hora-dc' }, 'hoy a las 21:04')),
       h('p', { class: 'texto-dc' }, texto),
       h('div', { class: `embed-dc ${p}` },
         h('p', { class: 'embed-autor' }, `En directo en ${nombre}`),
@@ -310,7 +313,7 @@ function abrirEditor(panel) {
       h('h3', {}, 'Botones'),
       p.roles.length ? p.roles.map(filaRol) : h('p', { class: 'vacio' }, 'Añade al menos un rol.'),
       p.roles.length < 25 && h('button', { class: 'boton', type: 'button', onclick: () => { p.roles.push({ id: '', etiqueta: '', emoji: '' }); pintar() } }, 'Añadir rol'),
-      asignables.some(x => !x.asignable) && h('p', { class: 'ayuda' }, 'Los roles marcados «el bot no puede darlo» están por encima del rol del bot. Para usarlos, en Ajustes del servidor → Roles, arrastra «Bot de Chris» por encima de ellos.'),
+      asignables.some(x => !x.asignable) && h('p', { class: 'ayuda' }, 'Los roles marcados «el bot no puede darlo» están por encima del rol del bot. Para usarlos, en Ajustes del servidor → Roles, arrastra «El Pana» por encima de ellos.'),
       h('div', { class: 'acciones' },
         h('button', { class: 'boton principal', type: 'submit' }, panel ? 'Guardar y actualizar en Discord' : 'Publicar en Discord'),
         h('button', { class: 'boton enlace', type: 'button', onclick: cerrarEditor }, 'Cancelar'),
@@ -394,6 +397,20 @@ function pintarPropuestas() {
   )))
 }
 
+function pintarTickets() {
+  const lista = $('#lista-tickets')
+  if (!datos.tickets.length) {
+    lista.replaceChildren(h('p', { class: 'vacio' }, 'Todavía no hay tickets. Publica el botón en un canal (por ejemplo #soporte) y la gente ya puede abrirlos.'))
+    return
+  }
+  lista.replaceChildren(h('ol', { class: 'registro' }, datos.tickets.map(t => h('li', { 'data-accion': t.abierto ? 'abierto' : 'cerrado' },
+    h('span', { class: 'accion' }, `#${t.id} · ${t.abierto ? 'Abierto' : 'Cerrado'}`),
+    h('span', { class: 'quien' }, h('strong', {}, t.usuario_nombre ?? t.usuario_id), h('code', {}, t.usuario_id)),
+    h('span', { class: 'motivo' }, t.motivo || 'Sin motivo'),
+    h('span', { class: 'nota' }, t.abierto ? `Abierto ${haceCuanto(t.creado)}` : `Lo cerró ${t.cerrado_por ?? 'alguien'} ${haceCuanto(t.cerrado)}`),
+  ))))
+}
+
 function pintarAdmins() {
   $('#lista-admins').replaceChildren(h('ul', { class: 'admins' }, datos.admins.map(a => h('li', {},
     h('strong', {}, a.nombre ?? 'Sin nombre'), h('code', {}, a.discord_id),
@@ -434,6 +451,7 @@ async function cargar() {
   pintarPaneles()
   pintarSanciones()
   pintarPropuestas()
+  pintarTickets()
   pintarAdmins()
 }
 
@@ -457,6 +475,16 @@ function enlazar() {
     revisarCambios()
     $('#lista-redes .red:last-child input').focus()
   })
+  $('#form-tickets').addEventListener('submit', e => {
+    e.preventDefault()
+    const canal = e.target.canal_id.value
+    if (!canal) return avisar('Elige el canal donde va el botón.', 'error')
+    if (Object.keys(cambios()).length) return avisar('Guarda los cambios antes de publicar el botón.', 'error')
+    conBoton(e.submitter, async () => {
+      await pedir('publicar_tickets', { canal_id: canal })
+      avisar(`Botón publicado en #${nombreCanal(canal) ?? 'el canal'}.`)
+    }, 'Publicando…')
+  })
   $('#form-admin').addEventListener('submit', e => {
     e.preventDefault()
     const campo = e.target.discord_id
@@ -465,7 +493,7 @@ function enlazar() {
       campo.value = ''
       datos = { ...datos, admins: (await pedir('resumen')).admins }
       pintarAdmins()
-      avisar('Admin añadido. Ya puede entrar al panel con su Discord.')
+      avisar('Admin añadido. Ya puede escribir /panel en el servidor para entrar.')
     })
   })
   addEventListener('hashchange', () => { a11yFoco = true; irA(location.hash.slice(1)) })
@@ -473,22 +501,16 @@ function enlazar() {
 }
 
 async function arrancar() {
-  $('#b-entrar').addEventListener('click', e => conBoton(e.target, entrar, 'Abriendo Discord…'))
-  $('#b-salir-noadmin').addEventListener('click', salir)
-  $('#b-copiar-id').addEventListener('click', async () => {
-    await navigator.clipboard.writeText($('#mi-id').textContent)
-    avisar('Copiado.')
-  })
-
   const yo = await sesion()
   if (!yo) return mostrar('p-entrar')
   pintarCabecera(yo)
   try {
     await cargar()
   } catch (e) {
-    if (e instanceof SinPermiso) {
-      $('#mi-id').textContent = e.id ?? '?'
-      return mostrar('p-noadmin')
+    if (e instanceof Caducado) {
+      $('#sesion').replaceChildren()
+      $('#texto-entrar').textContent = `${e.message || 'Tu enlace caducó.'}`
+      return mostrar('p-entrar')
     }
     $('#texto-error').textContent = e.message
     return mostrar('p-error')

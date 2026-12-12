@@ -6,9 +6,9 @@
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#101211">
-<title>Panel del bot de Chris</title>
-<meta name="description" content="Ajustes del bot de Discord del servidor de ChrisAbso: avisos de directo, roles, moderación y sugerencias.">
-<link rel="icon" href="img/chris.webp">
+<title>Panel de El Pana</title>
+<meta name="description" content="Ajustes de El Pana, el bot de Discord del servidor de ChrisAbso: avisos de directo, roles, tickets, moderación y sugerencias.">
+<link rel="icon" href="img/el-pana.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
@@ -20,8 +20,8 @@
 
 <header class="cabecera">
   <div class="marca">
-    <img src="img/chris.webp" alt="" width="36" height="36">
-    <span>Bot de Chris</span>
+    <img src="img/el-pana.png" alt="" width="36" height="36">
+    <span>El Pana</span>
   </div>
   <p class="directo-mini" id="directo-mini" hidden></p>
   <div class="sesion" id="sesion"></div>
@@ -33,16 +33,9 @@
   </section>
 
   <section class="pantalla centro" id="p-entrar" hidden>
-    <h1>Panel del bot de Chris</h1>
-    <p class="intro">Aquí se configuran los avisos de directo, los roles con botones, la moderación y las sugerencias del servidor. Solo pueden entrar los admins del bot.</p>
-    <button class="boton principal" id="b-entrar" type="button">Entrar con Discord</button>
-  </section>
-
-  <section class="pantalla centro" id="p-noadmin" hidden>
-    <h1>Tu cuenta no es admin del bot</h1>
-    <p class="intro">Pásale este número a Chris o a Elijah para que te añadan desde <em>Redes y admins</em>:</p>
-    <p class="id-copia"><code id="mi-id"></code> <button class="boton" id="b-copiar-id" type="button">Copiar</button></p>
-    <button class="boton enlace" id="b-salir-noadmin" type="button">Entrar con otra cuenta</button>
+    <h1>Panel de El Pana</h1>
+    <p class="intro" id="texto-entrar">Para entrar, escribe <code>/panel</code> en el servidor de Chris. El bot te da un enlace privado que dura 24 horas.</p>
+    <p class="ayuda">Solo funciona si tienes «Administrar servidor» o un admin te añadió. Casi todo también se puede hacer en Discord: escribe <code>/ayuda</code>.</p>
   </section>
 
   <section class="pantalla centro" id="p-error" hidden>
@@ -56,6 +49,7 @@
       <a href="#directo" data-seccion="directo">Directo</a>
       <a href="#roles" data-seccion="roles">Roles</a>
       <a href="#moderacion" data-seccion="moderacion">Moderación</a>
+      <a href="#tickets" data-seccion="tickets">Tickets</a>
       <a href="#propuestas" data-seccion="propuestas">Sugerencias y clips</a>
       <a href="#redes" data-seccion="redes">Redes y admins</a>
     </nav>
@@ -163,8 +157,34 @@
             <dt><code>/historial</code></dt><dd>Todo lo que tiene esa persona.</dd>
             <dt><code>/borrar</code></dt><dd>Borra de 1 a 100 mensajes del canal.</dd>
           </dl>
-          <p class="ayuda">Cada comando solo le aparece a quien tiene ese permiso en Discord (por ejemplo, «Aislar temporalmente a miembros» para silenciar). Se cambia en Ajustes del servidor → Integraciones → Bot de Chris.</p>
+          <p class="ayuda">Cada comando solo le aparece a quien tiene ese permiso en Discord (por ejemplo, «Aislar temporalmente a miembros» para silenciar). Se cambia en Ajustes del servidor → Integraciones → El Pana.</p>
         </details>
+      </section>
+
+      <section class="seccion" id="s-tickets" data-seccion="tickets" hidden>
+        <h1>Tickets</h1>
+        <p class="intro">La gente pulsa «Abrir ticket», cuenta qué pasa y se crea un canal privado entre esa persona y el equipo. Al cerrarlo, la conversación se guarda en el canal de registro.</p>
+        <div class="fila dos">
+          <label class="campo">
+            <span class="etiqueta">Categoría de los tickets</span>
+            <select data-ajuste="ticket_categoria" data-lista="categorias"></select>
+            <span class="ayuda">Los canales de ticket se crean dentro. Si no eliges, salen arriba del todo.</span>
+          </label>
+          <label class="campo">
+            <span class="etiqueta">Rol del equipo</span>
+            <select data-ajuste="rol_soporte" data-lista="roles-equipo"></select>
+            <span class="ayuda">Quien tenga este rol ve y contesta todos los tickets (por ejemplo, Mods).</span>
+          </label>
+        </div>
+        <form class="fila agregar" id="form-tickets">
+          <label class="campo">
+            <span class="etiqueta">Publicar el botón «Abrir ticket» en</span>
+            <select name="canal_id" data-lista="canales-libre"></select>
+          </label>
+          <button class="boton principal" type="submit">Publicar botón</button>
+        </form>
+        <h2>Últimos tickets</h2>
+        <div id="lista-tickets"></div>
       </section>
 
       <section class="seccion" id="s-propuestas" data-seccion="propuestas" hidden>
@@ -203,7 +223,7 @@
         </label>
 
         <h2>Admins del panel</h2>
-        <p class="intro">Pueden cambiar todo lo de esta página. El ID sale en Discord con clic derecho → Copiar ID (hay que activar el Modo desarrollador en Ajustes → Avanzado).</p>
+        <p class="intro">Quien tiene «Administrar servidor» ya entra con <code>/panel</code>. Añade aquí a quien no lo tenga y también deba entrar. El ID sale en Discord con clic derecho → Copiar ID (hay que activar el Modo desarrollador en Ajustes → Avanzado).</p>
         <div id="lista-admins"></div>
         <form class="fila agregar" id="form-admin">
           <label class="campo">
