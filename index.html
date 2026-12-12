@@ -51,6 +51,7 @@
       <a href="#moderacion" data-seccion="moderacion">Moderación</a>
       <a href="#tickets" data-seccion="tickets">Tickets</a>
       <a href="#propuestas" data-seccion="propuestas">Sugerencias y clips</a>
+      <a href="#anuncios" data-seccion="anuncios">Anuncios</a>
       <a href="#sorteos" data-seccion="sorteos">Sorteos</a>
       <a href="#actividades" data-seccion="actividades">Counting y niveles</a>
       <a href="#bienvenidas" data-seccion="bienvenidas">Bienvenidas y registro</a>
@@ -212,9 +213,53 @@
         <div id="lista-propuestas"></div>
       </section>
 
+      <section class="seccion" id="s-anuncios" data-seccion="anuncios" hidden>
+        <h1>Anuncios</h1>
+        <p class="intro">Escribe el anuncio aquí y el bot lo publica en un recuadro bonito, con título, texto e imagen.</p>
+        <div class="fila dos">
+          <label class="campo">
+            <span class="etiqueta">Canal de anuncios</span>
+            <select data-ajuste="canal_anuncios" data-lista="canales"></select>
+          </label>
+          <label class="campo">
+            <span class="etiqueta">Rol de avisos de anuncios</span>
+            <select data-ajuste="rol_anuncios" data-lista="roles-entrada"></select>
+          </label>
+        </div>
+        <form id="form-anuncio">
+          <label class="campo">
+            <span class="etiqueta">Título</span>
+            <input type="text" name="titulo" maxlength="200" autocomplete="off" placeholder="Ej.: ¡Directo especial este sábado!">
+          </label>
+          <label class="campo">
+            <span class="etiqueta">Texto</span>
+            <textarea name="texto" rows="6" maxlength="3500" placeholder="Puedes usar **negrita**, saltos de línea y enlaces."></textarea>
+          </label>
+          <div class="fila dos">
+            <label class="campo">
+              <span class="etiqueta">Imagen (enlace, opcional)</span>
+              <input type="url" name="imagen" autocomplete="off" placeholder="https://…png">
+            </label>
+            <label class="campo">
+              <span class="etiqueta">A quién avisar</span>
+              <select name="mencion">
+                <option value="nadie">A nadie</option>
+                <option value="rol" selected>Al rol de Anuncios</option>
+                <option value="everyone">@everyone</option>
+              </select>
+            </label>
+          </div>
+          <button class="boton principal" type="submit">Publicar anuncio</button>
+        </form>
+      </section>
+
       <section class="seccion" id="s-sorteos" data-seccion="sorteos" hidden>
         <h1>Sorteos</h1>
         <p class="intro">El bot publica el sorteo con un botón para participar y, cuando acaba el tiempo, elige y anuncia a los ganadores solo.</p>
+        <label class="campo">
+          <span class="etiqueta">Rol que se avisa en cada sorteo</span>
+          <select data-ajuste="rol_sorteos" data-lista="roles-entrada"></select>
+        </label>
         <form id="form-sorteo">
           <label class="campo">
             <span class="etiqueta">Qué se sortea</span>

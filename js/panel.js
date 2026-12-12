@@ -579,6 +579,19 @@ function enlazar() {
       avisar('Counting apagado.')
     })
   })
+  $('#form-anuncio').addEventListener('submit', e => {
+    e.preventDefault()
+    const f = e.target
+    const datosAnuncio = { titulo: f.titulo.value.trim(), texto: f.texto.value.trim(), imagen: f.imagen.value.trim(), mencion: f.mencion.value, canal_id: borrador.canal_anuncios }
+    if (!datosAnuncio.titulo || !datosAnuncio.texto) return avisar('El anuncio necesita título y texto.', 'error')
+    if (!datosAnuncio.canal_id) return avisar('Elige arriba el canal de anuncios (y guarda).', 'error')
+    if (datosAnuncio.mencion === 'everyone' && !confirm('Vas a mencionar a TODO el server con @everyone. ¿Seguro?')) return
+    conBoton(e.submitter, async () => {
+      await pedir('publicar_anuncio', datosAnuncio)
+      f.reset()
+      avisar(`Anuncio publicado en #${nombreCanal(datosAnuncio.canal_id)}.`)
+    }, 'Publicando…')
+  })
   $('#form-sorteo').addEventListener('submit', e => {
     e.preventDefault()
     const f = e.target

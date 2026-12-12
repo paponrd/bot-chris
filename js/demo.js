@@ -32,6 +32,9 @@ const datos = {
     estrellas_minimas: 3,
     canal_cumples: null,
     roles_equipo: ['301'],
+    canal_anuncios: '202',
+    rol_anuncios: null,
+    rol_sorteos: null,
     redes: [
       { nombre: 'Kick', url: 'https://kick.com/chrisabso' },
       { nombre: 'TikTok', url: 'https://www.tiktok.com/@chris_abso' },
@@ -112,7 +115,7 @@ export async function pedir(accion, d) {
   }
   if (accion === 'borrar_panel') datos.paneles = datos.paneles.filter(p => p.id !== d.id)
   if (accion === 'probar_aviso') return { deteccion: 'Modo demo: no se mandó nada a Discord.' }
-  if (accion === 'publicar_tickets') return { ok: true }
+  if (accion === 'publicar_tickets' || accion === 'publicar_anuncio') return { ok: true }
   if (accion === 'crear_sorteo') return { id: Date.now(), premio: d.premio, canal_id: d.canal_id, ganadores: d.ganadores, terminado: false, termina: new Date(Date.now() + d.minutos * 60000).toISOString() }
   if (accion === 'estado_propuesta') datos.propuestas.find(p => p.id === d.id).estado = d.estado
   if (accion === 'admin_agregar') datos.admins.push({ discord_id: d.discord_id, nombre: 'Nuevo admin' })
