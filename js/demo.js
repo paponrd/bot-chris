@@ -35,6 +35,8 @@ const datos = {
     canal_anuncios: '202',
     rol_anuncios: null,
     rol_sorteos: null,
+    canal_juegos: null,
+    canal_encuestas: null,
     redes: [
       { nombre: 'Kick', url: 'https://kick.com/chrisabso' },
       { nombre: 'TikTok', url: 'https://www.tiktok.com/@chris_abso' },
