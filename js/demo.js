@@ -48,7 +48,7 @@ const datos = {
   ],
   paneles: [
     {
-      id: 'a1', titulo: 'Elige tus avisos', descripcion: 'Pulsa un botón para ponerte o quitarte el rol.', canal_id: '202', mensaje_id: '9',
+      id: 'a1', titulo: 'Elige tus avisos', descripcion: 'Toca un botón para ponerte o quitarte el rol.', canal_id: '202', mensaje_id: '9',
       roles: [{ id: '303', etiqueta: 'Avisos de directo', emoji: '🔴' }, { id: '304', etiqueta: 'Roblox', emoji: '🎮' }, { id: '305', etiqueta: 'Smash', emoji: '🥊' }],
     },
   ],
@@ -92,7 +92,7 @@ const datos = {
     { id: 1, premio: 'Skin de Fortnite', canal_id: '201', ganadores: 2, terminado: true, termina: hace(3000) },
   ],
   tickets: [
-    { id: 3, usuario_id: '5004', usuario_nombre: 'mika_09', motivo: 'No me sale el rol de Roblox al pulsar el botón', abierto: true, creado: hace(20) },
+    { id: 3, usuario_id: '5004', usuario_nombre: 'mika_09', motivo: 'No me sale el rol de Roblox al tocar el botón', abierto: true, creado: hace(20) },
     { id: 2, usuario_id: '5005', usuario_nombre: 'nachito', motivo: 'Alguien me está mandando enlaces raros por MD', abierto: false, cerrado_por: 'mod_uno', creado: hace(900), cerrado: hace(840) },
   ],
   conteo: { canal_id: '206', numero: 137, record: 412 },

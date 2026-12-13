@@ -298,7 +298,7 @@ function pintarPaneles() {
 
 function abrirEditor(panel) {
   const form = $('#editor-panel')
-  const p = structuredClone(panel ?? { titulo: 'Elige tus roles', descripcion: 'Pulsa un botón para ponerte o quitarte el rol. Púlsalo otra vez para quitarlo.', canal_id: '', roles: [] })
+  const p = structuredClone(panel ?? { titulo: 'Elige tus roles', descripcion: 'Toca un botón para ponerte o quitarte el rol. Tócalo otra vez para quitarlo.', canal_id: '', roles: [] })
   const asignables = (datos.servidor.roles ?? []).filter(r => r.id !== datos.servidor.id)
 
   const filaRol = (r, i) => h('div', { class: 'fila rol' },
